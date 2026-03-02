@@ -3,24 +3,30 @@ const bodyParser = require("body-parser");
 const cors = require("cors");
 const app = express();
 
-const productRoutes = require("./routes/productRoutes");
-const orderRoutes = require("./routes/orderRoutes");
-const recipeRoutes = require("./routes/recipeRoutes");
 const userRoutes = require("./routes/userRoutes");
-const rolesRoutes = require("./routes/rolesRoutes");
-const billingRoutes = require("./routes/billingRoutes");
-const scheduleRotes = require("./routes/schedulesRoutes")
+const appointmentRoutes = require("./routes/appointmentRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
+const doctorAvailabilityRoutes = require("./routes/doctorAvailabilityRoutes");
+const doctorUnavailabilityRoutes = require("./routes/doctorUnavailabilityRoutes");
+const doctorRoutes = require("./routes/doctorRoutes");
+const specialtiesRoutes = require("./routes/specialtiesRoutes");
+const searchRoutes = require("./routes/searchRoutes");
 
 app.use(bodyParser.json()).use(cors());
-app.use("/products", productRoutes);
-app.use("/orders", orderRoutes);
-app.use("/recipes", recipeRoutes);
-app.use("/user", userRoutes);
-app.use("/roles", rolesRoutes)
-app.use("/billing", billingRoutes);
-app.use("/schedule", scheduleRotes)
 
-const PORT = process.env.PORT || 3000;
+//TODO: inversion of control
+userRoutes(app);
+paymentRoutes(app);
+notificationRoutes(app);
+doctorUnavailabilityRoutes(app);
+doctorAvailabilityRoutes(app);
+appointmentRoutes(app);
+doctorRoutes(app);
+specialtiesRoutes(app);
+searchRoutes(app);
+
+const PORT = process.env.PORT || 4000;
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
