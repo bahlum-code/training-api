@@ -1,5 +1,5 @@
 const { where } = require("sequelize");
-const { User } = require("../../models");
+const { User, Specialty, DoctorAvailability, DoctorBilling } = require("../../models");
 
 const createUser = async (userData) => {
   try {
@@ -22,7 +22,25 @@ const getUserById = async (id) => {
 
 const getAllDoctors = async () => {
   try {
-    const users = await User.findAll({ where: { role: "Doctor" } });
+    const users = await User.findAll({
+      where: { role: "Doctor" },
+      include: [
+        {
+          model: Specialty,
+          attributes: ["specialtyName", "specialtyDescription"],
+        },
+        {
+          model: DoctorAvailability,
+          as: "DoctorAvailabilities",
+          attributes: ["dayOfWeek", "startTime", "endTime", "isAvailable"],
+        },
+        {
+          model: DoctorBilling,
+          as: "DoctorBillings",
+          attributes: ["totalAmount"],
+        },
+      ],
+    });
     return users;
   } catch (error) {
     throw new Error("Error fetching users: " + error.message);

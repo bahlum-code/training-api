@@ -15,7 +15,8 @@ module.exports = (sequelize, DataTypes) => {
       this.hasMany(models.DoctorUnavailability, { foreignKey: "doctorId" });
       this.hasMany(models.Payment, { foreignKey: "userId" });
       this.hasMany(models.Notification, { foreignKey: "userId" });
-      this.belongsTo(models.Specialty, { foreignKey: "specialtyId"});
+      this.hasMany(models.DoctorBilling, { foreignKey: "doctorId" });
+      this.belongsTo(models.Specialty, { foreignKey: "specialtyId" });
     }
   }
   User.init(
